@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c131d">
+  <title>SONAMIX Studio · Stream Lab</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/studio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <aside class="rail" aria-label="Studio navigation">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div><strong>SONAMIX</strong><span>Research Studio</span></div>
+    </div>
+    <div class="nav-label">Workspace</div>
+    <nav>
+      <button type="button" class="nav-link" data-view="stream" aria-current="page"><span class="nav-icon" aria-hidden="true">≋</span>Stream Lab</button>
+      <button type="button" class="nav-link" data-view="bench"><span class="nav-icon chart-icon" aria-hidden="true">▥</span>Benchmarks</button>
+      <button type="button" class="nav-link" data-view="classic"><span class="nav-icon" aria-hidden="true">◈</span>Classic Demo</button>
+    </nav>
+    <div class="rail-bottom">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div><strong>Local runtime</strong><span>Frozen hosts · CPU</span></div>
+    </div>
+  </aside>
+  <main id="main">
+    <header class="topbar">
+      <span>Study workspace <span class="crumb" aria-hidden="true">/</span> <strong id="breadcrumb">Stream Lab</strong></span>
+      <a id="receipt-link" class="top-link" href="/api/reports/write-ignore" target="_blank" rel="noopener">View receipt <span aria-hidden="true">↗</span></a>
+    </header>
+    <div id="startup-error" class="notice error" role="alert" hidden></div>
+    <section id="stream-view" class="view" aria-labelledby="stream-title">
+      <header class="page-heading">
+        <div><h1 id="stream-title">Stream Lab</h1><p>Track what a frozen language model’s adapter remembers, event by event.</p></div>
+        <span class="protocol-label"><span class="status-dot" aria-hidden="true"></span> Write-or-ignore protocol</span>
+      </header>
+      <div class="metrics" aria-label="Complete pairs in saved run">
+        <article class="metric metric-highlight">
+          <span class="metric-label"><i class="swatch teal"></i>Selective memory</span>
+          <strong id="score-selective">—</strong><small>Complete pairs · learned gate</small>
+        </article>
+        <article class="metric">
+          <span class="metric-label"><i class="swatch amber"></i>Forced writes</span>
+          <strong id="score-forced">—</strong><small>Same weights · gate disabled</small>
+        </article>
+        <article class="metric">
+          <span class="metric-label"><i class="swatch lavender"></i>Explicit parser</span>
+          <strong id="score-explicit">—</strong><small>Complete pairs · signed records</small>
+        </article>
+      </div>
+      <form id="stream-form" class="controls panel">
+        <label>Host<select id="stream-host" name="host"></select></label>
+        <label>Stream<select id="stream-split" name="split"><option value="stress">Stress · 20 events</option><option value="heldout">Held out · 8 events</option></select></label>
+        <label>Training seed<select id="stream-seed" name="seed"></select></label>
+        <label>Pair<input id="stream-pair" name="pair" type="number" min="1" max="48" value="5" required></label>
+        <button class="primary" id="run-stream" type="submit"><span aria-hidden="true">▶</span> Run live pair</button>
+      </form>
+      <p class="run-status" id="stream-status" role="status" aria-live="polite"></p>
+      <div class="stream-grid">
+        <article class="panel timeline-panel">
+          <header class="panel-header timeline-header">
+            <div><h2>Event timeline</h2><p id="pair-caption">Select a pair to inspect its events.</p></div>
+            <div class="segments" aria-label="Pair side">
+              <button type="button" data-side="0" aria-pressed="true">Left cue</button>
+              <button type="button" data-side="1" aria-pressed="false">Right cue</button>
+            </div>
+          </header>
+          <div class="mode-bar">
+            <div class="segments" aria-label="Write policy">
+              <button type="button" data-mode="selective" aria-pressed="true">Learned gate</button>
+              <button type="button" data-mode="forced" aria-pressed="false">Force writes</button>
+              <button type="button" data-mode="intervention" aria-pressed="false" hidden>Event omitted</button>
+            </div>
+            <button id="skip-event" class="quiet-button" type="button" disabled>Omit selected event</button>
+          </div>
+          <div class="timeline-scroll" id="timeline-scroll">
+            <table class="events">
+              <thead><tr><th scope="col">Step</th><th scope="col">Record</th><th scope="col">Adapter action</th></tr></thead>
+              <tbody id="event-rows"></tbody>
+            </table>
+          </div>
+          <div class="transport">
+            <button type="button" class="icon-button" id="prev-event" aria-label="Previous event">‹</button>
+            <button type="button" class="icon-button" id="next-event" aria-label="Next event">›</button>
+            <button type="button" class="quiet-button" id="play-events">Play</button>
+            <label class="visually-hidden" for="event-range">Event position</label>
+            <input id="event-range" type="range" min="1" max="20" value="1">
+            <span id="event-position" class="mono">—</span>
+          </div>
+        </article>
+        <aside class="inspector" aria-label="Memory inspection">
+          <article class="panel slot-panel">
+            <header class="panel-header"><div><h2>Memory slots</h2><p id="slot-caption">Slot values after the selected event.</p></div><span class="size-label">12 B state</span></header>
+            <div id="slot-bars" class="slot-bars"></div>
+            <div class="slot-scale"><span>← Left</span><span>Right →</span></div>
+            <canvas id="slot-chart" height="76" role="img" aria-label="Slot value history across the stream"></canvas>
+          </article>
+          <article class="panel choices-panel">
+            <header class="panel-header"><div><h2>Host decision</h2><p id="decision-caption">Saved receipt</p></div><button id="download-run" class="quiet-button" type="button" disabled>Export JSON</button></header>
+            <div id="pair-outcomes" class="outcomes"></div>
+            <div id="decision-audit" class="audit"></div>
+          </article>
+        </aside>
+      </div>
+      <p class="footnote">Each event reaches the host in isolation. The adapter carries the slot values between events.</p>
+    </section>
+    <section id="bench-view" class="view" aria-labelledby="bench-title" hidden>
+      <header class="page-heading"><div><h1 id="bench-title">Benchmarks</h1><p>Compare paired recall, controls, and checkpoint evaluations from the saved runs.</p></div></header>
+      <form class="controls panel" id="bench-form">
+        <label>Protocol<select id="bench-protocol"></select></label>
+        <label>Host<select id="bench-host"></select></label>
+        <label id="bench-split-label">Stream<select id="bench-split"><option value="stress">Stress · 20 events</option><option value="heldout">Held out · 8 events</option></select></label>
+        <label>Training seed<select id="bench-seed"></select></label>
+        <a class="outline-button" id="download-report" href="/api/reports/write-ignore" download="write-ignore-report.json">Download report</a>
+      </form>
+      <p class="run-status" id="bench-status" role="status"></p>
+      <div class="bench-grid">
+        <article class="panel">
+          <header class="panel-header"><div><h2>Complete pairs</h2><p>Both sides of the pair must be correct.</p></div></header>
+          <div id="score-chart" class="score-chart"></div>
+        </article>
+        <article class="panel">
+          <header class="panel-header"><div><h2 id="bench-detail-title">Event decoding</h2><p id="bench-detail-caption">Selective adapter diagnostics</p></div></header>
+          <dl id="bench-details" class="detail-list"></dl>
+        </article>
+      </div>
+    </section>
+    <section id="classic-view" class="view" aria-labelledby="classic-title" hidden>
+      <header class="page-heading"><div><h1 id="classic-title">Classic Demo</h1><p>Run the original forced-choice experiment with or without the adapter hook.</p></div></header>
+      <form class="controls panel" id="classic-form">
+        <label>Host<select id="classic-host" name="host"></select></label>
+        <label>Protocol<select id="classic-protocol" name="protocol"><option value="controlled">Controlled cue</option><option value="results">All events</option><option value="normalized">Normalized cue</option><option value="calibrate">One-bit calibration</option></select></label>
+        <label>Direction<select id="classic-direction" name="direction"><option value="left">Left</option><option value="right" selected>Right</option></select></label>
+        <button type="submit" class="primary" id="run-classic"><span aria-hidden="true">▶</span> Run demo</button>
+      </form>
+      <p class="run-status" id="classic-status" role="status"></p>
+      <div class="bench-grid">
+        <article class="panel">
+          <header class="panel-header"><div><h2>Model inputs</h2><p>The current prompt omits the original cue.</p></div></header>
+          <dl id="classic-inputs" class="detail-list"><div><dt>Status</dt><dd>Choose a protocol and run the demo.</dd></div></dl>
+        </article>
+        <article class="panel">
+          <header class="panel-header"><div><h2>Forced choices</h2><p>Two candidate tokens</p></div></header>
+          <dl id="classic-results" class="detail-list"><div><dt>Adapter off</dt><dd>—</dd></div><div><dt>Adapter on</dt><dd>—</dd></div></dl>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

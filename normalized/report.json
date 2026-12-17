@@ -1,0 +1,684 @@
+{
+  "torch": "2.7.1+cpu",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "threads": 4,
+  "train_rows": 192,
+  "transfer_training_rows": 64,
+  "test_rows": 96,
+  "test_seed": 441,
+  "normalize": true,
+  "cue_write_only": true,
+  "train_seed": 11,
+  "target_train_seed": 221,
+  "runs": {
+    "smol": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "requested_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "loader_revision": null,
+      "host_tensor_sha256": "f36fee1223a504f91b0922102dd0a3d4ced2edced9fa31086df17a15bf488d57",
+      "baselines": {
+        "short_context": {
+          "correct": 48,
+          "n": 96,
+          "both_correct": 0,
+          "pairs": 48
+        },
+        "full_context": {
+          "correct": 48,
+          "n": 96,
+          "both_correct": 0,
+          "pairs": 48
+        },
+        "oracle_reinsert": {
+          "correct": 48,
+          "n": 96,
+          "both_correct": 0,
+          "pairs": 48
+        },
+        "one_bit_oracle": {
+          "correct": 96,
+          "n": 96,
+          "both_correct": 48,
+          "pairs": 48
+        }
+      },
+      "arms": {
+        "learned": [
+          {
+            "seed": 7,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "80": {
+                "correct": 72,
+                "n": 96,
+                "both_correct": 24,
+                "pairs": 48
+              }
+            },
+            "parameters": 9648,
+            "trainable": 9648,
+            "fp32_parameter_bytes": 38592,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 1.9073486328125e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          },
+          {
+            "seed": 17,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "80": {
+                "correct": 96,
+                "n": 96,
+                "both_correct": 48,
+                "pairs": 48
+              }
+            },
+            "parameters": 9648,
+            "trainable": 9648,
+            "fp32_parameter_bytes": 38592,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 1.9073486328125e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          },
+          {
+            "seed": 37,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "80": {
+                "correct": 72,
+                "n": 96,
+                "both_correct": 24,
+                "pairs": 48
+              }
+            },
+            "parameters": 9648,
+            "trainable": 9648,
+            "fp32_parameter_bytes": 38592,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 3.814697265625e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          }
+        ]
+      },
+      "local_model_file_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+      "host_unchanged": true
+    },
+    "qwen": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "requested_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "loader_revision": null,
+      "host_tensor_sha256": "916cea2ea000b2a2b701ac9cac8993229c5db09554c0e63e2bf6f3c3008f9762",
+      "baselines": {
+        "short_context": {
+          "correct": 48,
+          "n": 96,
+          "both_correct": 0,
+          "pairs": 48
+        },
+        "full_context": {
+          "correct": 65,
+          "n": 96,
+          "both_correct": 17,
+          "pairs": 48
+        },
+        "oracle_reinsert": {
+          "correct": 72,
+          "n": 96,
+          "both_correct": 24,
+          "pairs": 48
+        },
+        "one_bit_oracle": {
+          "correct": 96,
+          "n": 96,
+          "both_correct": 48,
+          "pairs": 48
+        }
+      },
+      "arms": {
+        "transferred": [
+          {
+            "seed": 7,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 96,
+                "n": 96,
+                "both_correct": 48,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "40": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              }
+            },
+            "parameters": 14768,
+            "trainable": 14336,
+            "fp32_parameter_bytes": 59072,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 1.9073486328125e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          },
+          {
+            "seed": 17,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 65,
+                "n": 96,
+                "both_correct": 17,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "40": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              }
+            },
+            "parameters": 14768,
+            "trainable": 14336,
+            "fp32_parameter_bytes": 59072,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 1.9073486328125e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          },
+          {
+            "seed": 37,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 96,
+                "n": 96,
+                "both_correct": 48,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "40": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              }
+            },
+            "parameters": 14768,
+            "trainable": 14336,
+            "fp32_parameter_bytes": 59072,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 1.9073486328125e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          }
+        ],
+        "frozen_random": [
+          {
+            "seed": 7,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 63,
+                "n": 96,
+                "both_correct": 15,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "40": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              }
+            },
+            "parameters": 14768,
+            "trainable": 14336,
+            "fp32_parameter_bytes": 59072,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 1.9073486328125e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          },
+          {
+            "seed": 17,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 79,
+                "n": 96,
+                "both_correct": 31,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "40": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              }
+            },
+            "parameters": 14768,
+            "trainable": 14336,
+            "fp32_parameter_bytes": 59072,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 9.5367431640625e-07,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          },
+          {
+            "seed": 37,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 63,
+                "n": 96,
+                "both_correct": 15,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "40": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              }
+            },
+            "parameters": 14768,
+            "trainable": 14336,
+            "fp32_parameter_bytes": 59072,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 1.9073486328125e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          }
+        ],
+        "fresh_trainable": [
+          {
+            "seed": 7,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 63,
+                "n": 96,
+                "both_correct": 15,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "40": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              }
+            },
+            "parameters": 14768,
+            "trainable": 14768,
+            "fp32_parameter_bytes": 59072,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 1.9073486328125e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          },
+          {
+            "seed": 17,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 79,
+                "n": 96,
+                "both_correct": 31,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "40": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              }
+            },
+            "parameters": 14768,
+            "trainable": 14768,
+            "fp32_parameter_bytes": 59072,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 3.814697265625e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          },
+          {
+            "seed": 37,
+            "curve": {
+              "1": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48
+              },
+              "5": {
+                "correct": 63,
+                "n": 96,
+                "both_correct": 15,
+                "pairs": 48
+              },
+              "10": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "20": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              },
+              "40": {
+                "correct": 70,
+                "n": 96,
+                "both_correct": 22,
+                "pairs": 48
+              }
+            },
+            "parameters": 14768,
+            "trainable": 14768,
+            "fp32_parameter_bytes": 59072,
+            "per_episode_hidden_bytes": 32,
+            "live_hook_rows": 8,
+            "live_max_abs_error": 1.9073486328125e-06,
+            "unhooked_logits_exact": true,
+            "streaming_matches_batch": true,
+            "cue_removed": {
+              "correct": 48,
+              "n": 96,
+              "both_correct": 0,
+              "pairs": 48
+            }
+          }
+        ]
+      },
+      "local_model_file_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "host_unchanged": true
+    }
+  }
+}

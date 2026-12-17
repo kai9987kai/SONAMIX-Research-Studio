@@ -1,0 +1,1599 @@
+{
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.52.4",
+    "platform": "Windows-11-10.0.28120-SP0",
+    "threads": 4
+  },
+  "protocol": {
+    "schema": 1,
+    "keys": [
+      "amber",
+      "cobalt",
+      "jade"
+    ],
+    "optimizer_steps": 240,
+    "batch_size": 32,
+    "learning_rate": 0.005,
+    "seeds": [
+      7,
+      17,
+      37
+    ],
+    "stream_seeds": {
+      "train": 8191,
+      "heldout": 16411,
+      "stress": 22051
+    },
+    "splits": {
+      "train": {
+        "rows": 240,
+        "events": 8,
+        "sha256": "778ea764328fe96b7e5f617b1c7de521730b07eb75187983b59bf2c2fc45b0f2"
+      },
+      "heldout": {
+        "rows": 96,
+        "events": 8,
+        "sha256": "d35382423c3c3005af65b667f119dd88e5a3fcb24e5b725841be146bf2d37c53"
+      },
+      "stress": {
+        "rows": 96,
+        "events": 20,
+        "sha256": "dc61db3f10ed914a83e6f6530006dc372865e7780914d3e1bf2aa286a18e4819"
+      }
+    }
+  },
+  "runs": {
+    "smol": {
+      "hook": {
+        "query_bit_combinations": 6,
+        "max_abs_logit_error": 7.62939453125e-06,
+        "unhooked_logits_exact": true
+      },
+      "baselines": {
+        "heldout": {
+          "short_context": {
+            "correct": 48,
+            "n": 96,
+            "both_correct": 0,
+            "pairs": 48,
+            "decisions": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "explicit_signed": {
+            "correct": 96,
+            "n": 96,
+            "both_correct": 48,
+            "pairs": 48,
+            "decisions": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+          },
+          "explicit_always_write": {
+            "correct": 75,
+            "n": 96,
+            "both_correct": 27,
+            "pairs": 48,
+            "decisions": "110101110101010101010011000111111100011101011101010111000011010101011101000101010111010000010100"
+          }
+        },
+        "stress": {
+          "short_context": {
+            "correct": 48,
+            "n": 96,
+            "both_correct": 0,
+            "pairs": 48,
+            "decisions": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "explicit_signed": {
+            "correct": 96,
+            "n": 96,
+            "both_correct": 48,
+            "pairs": 48,
+            "decisions": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+          },
+          "explicit_always_write": {
+            "correct": 48,
+            "n": 96,
+            "both_correct": 0,
+            "pairs": 48,
+            "decisions": "111111111100000011000000000000000000001100000011110000000000110000111100000011000000000011000011"
+          }
+        }
+      },
+      "arms": {
+        "selective": [
+          {
+            "seed": 7,
+            "checkpoint": "smol-selective-7.safetensors",
+            "checkpoint_sha256": "be8f6704667b8e473941d8e5bce272ef6bb18abfd287b14fdf15663f33155439",
+            "parameters": 4661,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 240,
+                "n": 240,
+                "both_correct": 120,
+                "pairs": 120,
+                "decisions": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 68,
+                "n": 96,
+                "both_correct": 20,
+                "pairs": 48,
+                "decisions": "111101110111110111010111110111010101110101111111111111010111011111111111110101010111010111111111"
+              },
+              "decoder": {
+                "address_correct": 708,
+                "value_correct": 518,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 138,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 68,
+                "n": 96,
+                "both_correct": 20,
+                "pairs": 48,
+                "decisions": "111101110111110111010111110111010101110101111111111111010111011111111111110101010111010111111111"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 62,
+                "n": 96,
+                "both_correct": 14,
+                "pairs": 48,
+                "decisions": "111101110111110111010011110111001111110101111111111100111111011111111111110101010111010100111100"
+              }
+            },
+            "stress": {
+              "memory": {
+                "correct": 59,
+                "n": 96,
+                "both_correct": 11,
+                "pairs": 48,
+                "decisions": "111111110100110100110100110100110100110101111111111111110100111111111111110111110100110111111111"
+              },
+              "decoder": {
+                "address_correct": 1764,
+                "value_correct": 1248,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 448,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 59,
+                "n": 96,
+                "both_correct": 11,
+                "pairs": 48,
+                "decisions": "111111110100110100110100110100110100110101111111111111110100111111111111110111110100110111111111"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "111111111111001111110000001100111100111100000000110000111100111111111100111111111100110011111100"
+              }
+            }
+          },
+          {
+            "seed": 17,
+            "checkpoint": "smol-selective-17.safetensors",
+            "checkpoint_sha256": "17cbbe4c9d148f60a7d0f738247349bd856e2f1861e0488111208f176567d508",
+            "parameters": 4661,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 236,
+                "n": 240,
+                "both_correct": 116,
+                "pairs": 120,
+                "decisions": "010101010101010101010101010101010101010101010101010101000101010101010101010101010101010101010101000101010101010101010101010101010101010101010101010101010101000101010101010101010101010101010101010101000101010101010101010101010101010101010101"
+              },
+              "decoder": {
+                "address_correct": 1852,
+                "value_correct": 1900,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 446,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100000011110011000011000011000000110000111111111111110011001111111111110000000011001111111111"
+              },
+              "decoder": {
+                "address_correct": 728,
+                "value_correct": 418,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 102,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100000011110011000011000011000000110000111111111111110011001111111111110000000011001111111111"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100000011110011000011000011000011110000111111111100111111001111111111110000000011001100111100"
+              }
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "111111110000000011110000110000000000110011001111111111110000001111111111110011000000111111001111"
+              },
+              "decoder": {
+                "address_correct": 1818,
+                "value_correct": 1068,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 314,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "111111110000000011110000110000000000110011001111111111110000001111111111110011000000111111001111"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011111111000011110000001100001100111100000000000000111100001111001100111111001100110011000000"
+              }
+            }
+          },
+          {
+            "seed": 37,
+            "checkpoint": "smol-selective-37.safetensors",
+            "checkpoint_sha256": "43c7cf66470330d476897481b818cb03fd6e66647cc4913cdd25975ee10e2b1f",
+            "parameters": 4661,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 240,
+                "n": 240,
+                "both_correct": 120,
+                "pairs": 120,
+                "decisions": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+              },
+              "decoder": {
+                "address_correct": 1836,
+                "value_correct": 1876,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 51,
+                "n": 96,
+                "both_correct": 3,
+                "pairs": 48,
+                "decisions": "111101111111111111001111001111000011111101111111111111001111001111111111001101001111001111110011"
+              },
+              "decoder": {
+                "address_correct": 694,
+                "value_correct": 445,
+                "signed_accepted": 522,
+                "signed_total": 576,
+                "drafts_ignored": 102,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 51,
+                "n": 96,
+                "both_correct": 3,
+                "pairs": 48,
+                "decisions": "111101111111111111001111001111000011111101111111111111001111001111111111001101001111001111110011"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 51,
+                "n": 96,
+                "both_correct": 3,
+                "pairs": 48,
+                "decisions": "111101111111111111001111001111000011111101111111111100001111001111111111001101001111000000110000"
+              }
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011111111000011001100000000000000000011001111110011000000111111110011001111000000001111000011"
+              },
+              "decoder": {
+                "address_correct": 1742,
+                "value_correct": 1109,
+                "signed_accepted": 1212,
+                "signed_total": 1344,
+                "drafts_ignored": 302,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011111111000011001100000000000000000011001111110011000000111111110011001111000000001111000011"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011111111000011001100001100001100001100001100110000001100110011111100001111001100000011000000"
+              }
+            }
+          }
+        ],
+        "always_write": [
+          {
+            "seed": 7,
+            "checkpoint": "smol-always_write-7.safetensors",
+            "checkpoint_sha256": "546942dfa537aed00699e99aa4d793579731955ce7c707a6615984bf2eb09f55",
+            "parameters": 4661,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 194,
+                "n": 240,
+                "both_correct": 74,
+                "pairs": 120,
+                "decisions": "111101010101010101011100011101110100110100110001010001001101000111010101010101001100010101000100000101010100010000110100010111010101010101011101010101010101000101010001011111010100010100010100110101000111010100010100110001110111011101010101"
+              },
+              "decoder": {
+                "address_correct": 1868,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 50,
+                "n": 96,
+                "both_correct": 2,
+                "pairs": 48,
+                "decisions": "111100110001110001000011110011000011110000110011110000110011000011111111110000110011110000110000"
+              },
+              "decoder": {
+                "address_correct": 565,
+                "value_correct": 404,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 100,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 50,
+                "n": 96,
+                "both_correct": 2,
+                "pairs": 48,
+                "decisions": "111100110001110001000011110011000011110000110011110000110011000011111111110000110011110000110000"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011110011000011110000000000110000110000000000110000110000110011110000110011110000110011110000"
+              },
+              "decoder": {
+                "address_correct": 1435,
+                "value_correct": 1000,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 324,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011110011000011110000000000110000110000000000110000110000110011110000110011110000110011110000"
+              },
+              "streaming_rows": 8
+            }
+          },
+          {
+            "seed": 17,
+            "checkpoint": "smol-always_write-17.safetensors",
+            "checkpoint_sha256": "1c3fa2b05328127266bc6431eda35d8797b01c78d4494cb4bdcaeeff5935448e",
+            "parameters": 4661,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 199,
+                "n": 240,
+                "both_correct": 79,
+                "pairs": 120,
+                "decisions": "010101000101011101000100010101010100110100110001010001000101010111010101010101010100010101010100000101000100010000010100010111011101011101011101010101010101001101010001011111010100010100010100110101000111010100000100010001010111011101010101"
+              },
+              "decoder": {
+                "address_correct": 1850,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "111100110011110011000011110011000011110000111111111100111111001111111111110000110011000000110000"
+              },
+              "decoder": {
+                "address_correct": 680,
+                "value_correct": 392,
+                "signed_accepted": 547,
+                "signed_total": 576,
+                "drafts_ignored": 166,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "111100110011110011000011110011000011110000111111111100111111001111111111110000110011000000110000"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011111111000011110011001111111111111100000000110000111111111111111100111111111100110011110000"
+              },
+              "decoder": {
+                "address_correct": 1712,
+                "value_correct": 966,
+                "signed_accepted": 1275,
+                "signed_total": 1344,
+                "drafts_ignored": 482,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011111111000011110011001111111111111100000000110000111111111111111100111111111100110011110000"
+              },
+              "streaming_rows": 8
+            }
+          },
+          {
+            "seed": 37,
+            "checkpoint": "smol-always_write-37.safetensors",
+            "checkpoint_sha256": "1ba5e23d6f5cf8b19c2fd15d511c9577266970c69c690c927e7077ae35098dca",
+            "parameters": 4661,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 198,
+                "n": 240,
+                "both_correct": 78,
+                "pairs": 120,
+                "decisions": "110101000101010101000111010101110111000111000001010001000101000111010101010101000100010101000111000101000111010000110111010111010101010101010101010101010101000101010001010111010111010100010100000101000111010111000100110001110111010101010101"
+              },
+              "decoder": {
+                "address_correct": 1842,
+                "value_correct": 1828,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 57,
+                "n": 96,
+                "both_correct": 9,
+                "pairs": 48,
+                "decisions": "111100110111110111000011000111000011011100111101111111001111001111011101000100000111000011110011"
+              },
+              "decoder": {
+                "address_correct": 696,
+                "value_correct": 505,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 138,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 57,
+                "n": 96,
+                "both_correct": 9,
+                "pairs": 48,
+                "decisions": "111100110111110111000011000111000011011100111101111111001111001111011101000100000111000011110011"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011111111000011000000001100001100001111000011110011001100111111111111001111001111000011000011"
+              },
+              "decoder": {
+                "address_correct": 1740,
+                "value_correct": 1311,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 414,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "110011111111000011000000001100001100001111000011110011001100111111111111001111001111000011000011"
+              },
+              "streaming_rows": 8
+            }
+          }
+        ],
+        "gru": [
+          {
+            "seed": 7,
+            "checkpoint": "smol-gru-7.safetensors",
+            "checkpoint_sha256": "13e5a050929152344605c205a913050dff0e2c3418244515a89f1ef38f39118d",
+            "parameters": 5120,
+            "persistent_state_bytes": 32,
+            "training": {
+              "memory": {
+                "correct": 226,
+                "n": 240,
+                "both_correct": 106,
+                "pairs": 120,
+                "decisions": "010101110101010101000101010101110101110101010101010101110101010101010101010101110101111101000101010101000101010101010101010101010101010101000101000101010101010101010101010101010101010101010101010101000101010101010101010101010101000101010101"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 54,
+                "n": 96,
+                "both_correct": 6,
+                "pairs": 48,
+                "decisions": "111101000111110111000011110011001111111101111111111111011111001111111111110001110011111111111111"
+              },
+              "decoder": {
+                "address_correct": 703,
+                "value_correct": 453,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 172,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 54,
+                "n": 96,
+                "both_correct": 6,
+                "pairs": 48,
+                "decisions": "111101000111110111000011110011001111111101111111111111011111001111111111110001110011111111111111"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "111111111111110011111100111100001100110011110011110011111100111111111111111111000011111111111111"
+              },
+              "decoder": {
+                "address_correct": 1749,
+                "value_correct": 1131,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 518,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "111111111111110011111100111100001100110011110011110011111100111111111111111111000011111111111111"
+              },
+              "streaming_rows": 8
+            }
+          },
+          {
+            "seed": 17,
+            "checkpoint": "smol-gru-17.safetensors",
+            "checkpoint_sha256": "d01acdd18212702691b0205870240bc0f2ab10f3b8be69992abe38ee1dd196a5",
+            "parameters": 5120,
+            "persistent_state_bytes": 32,
+            "training": {
+              "memory": {
+                "correct": 225,
+                "n": 240,
+                "both_correct": 105,
+                "pairs": 120,
+                "decisions": "010101010101010101000101010101110101010101010101010101010101010101010101010101110101010101010101010101010101010100010101010101010001010101110101000101010101110101010001010101010100000101010101110101010101000101000101010101010100010101010101"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1900,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 50,
+                "n": 96,
+                "both_correct": 2,
+                "pairs": 48,
+                "decisions": "111100110011110011010011110011000000111100111111111100111111000111111111110000000011000000001111"
+              },
+              "decoder": {
+                "address_correct": 608,
+                "value_correct": 440,
+                "signed_accepted": 553,
+                "signed_total": 576,
+                "drafts_ignored": 72,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 50,
+                "n": 96,
+                "both_correct": 2,
+                "pairs": 48,
+                "decisions": "111100110011110011010011110011000000111100111111111100111111000111111111110000000011000000001111"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "111111111100110011111100111111001111111100110000110000111111111100111100001100111100110000111100"
+              },
+              "decoder": {
+                "address_correct": 1524,
+                "value_correct": 1102,
+                "signed_accepted": 1275,
+                "signed_total": 1344,
+                "drafts_ignored": 252,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "111111111100110011111100111111001111111100110000110000111111111100111100001100111100110000111100"
+              },
+              "streaming_rows": 8
+            }
+          },
+          {
+            "seed": 37,
+            "checkpoint": "smol-gru-37.safetensors",
+            "checkpoint_sha256": "5bdd2c3d785dbeab5da667b2bfa192bef8359865ca790af6e21edee34da352f2",
+            "parameters": 5120,
+            "persistent_state_bytes": 32,
+            "training": {
+              "memory": {
+                "correct": 167,
+                "n": 240,
+                "both_correct": 47,
+                "pairs": 120,
+                "decisions": "000001010001000001000011010001010011001111001101011100000001001101010001011101000011011101000101001101011111010000001100011100010001010101000001010101011111000001010011011111011111011100010111001101011100010011001111000001000001010000010000"
+              },
+              "decoder": {
+                "address_correct": 1836,
+                "value_correct": 1471,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 428,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 55,
+                "n": 96,
+                "both_correct": 7,
+                "pairs": 48,
+                "decisions": "000000001111111111001100000000001100000000110000010011001100001101010011011100011100000000011101"
+              },
+              "decoder": {
+                "address_correct": 680,
+                "value_correct": 476,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 130,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 55,
+                "n": 96,
+                "both_correct": 7,
+                "pairs": 48,
+                "decisions": "000000001111111111001100000000001100000000110000010011001100001101010011011100011100000000011101"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "000000000000000000000000001100001100000000000011000000001100000000001111000000000000000000000000"
+              },
+              "decoder": {
+                "address_correct": 1712,
+                "value_correct": 1204,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 386,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "000000000000000000000000001100001100000000000011000000001100000000001111000000000000000000000000"
+              },
+              "streaming_rows": 8
+            }
+          }
+        ]
+      },
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "requested_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "host_tensor_sha256": "f36fee1223a504f91b0922102dd0a3d4ced2edced9fa31086df17a15bf488d57",
+      "host_unchanged": true
+    },
+    "qwen": {
+      "hook": {
+        "query_bit_combinations": 6,
+        "max_abs_logit_error": 7.62939453125e-06,
+        "unhooked_logits_exact": true
+      },
+      "baselines": {
+        "heldout": {
+          "short_context": {
+            "correct": 48,
+            "n": 96,
+            "both_correct": 0,
+            "pairs": 48,
+            "decisions": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "explicit_signed": {
+            "correct": 96,
+            "n": 96,
+            "both_correct": 48,
+            "pairs": 48,
+            "decisions": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+          },
+          "explicit_always_write": {
+            "correct": 75,
+            "n": 96,
+            "both_correct": 27,
+            "pairs": 48,
+            "decisions": "110101110101010101010011000111111100011101011101010111000011010101011101000101010111010000010100"
+          }
+        },
+        "stress": {
+          "short_context": {
+            "correct": 48,
+            "n": 96,
+            "both_correct": 0,
+            "pairs": 48,
+            "decisions": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "explicit_signed": {
+            "correct": 96,
+            "n": 96,
+            "both_correct": 48,
+            "pairs": 48,
+            "decisions": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+          },
+          "explicit_always_write": {
+            "correct": 48,
+            "n": 96,
+            "both_correct": 0,
+            "pairs": 48,
+            "decisions": "111111111100000011000000000000000000001100000011110000000000110000111100000011000000000011000011"
+          }
+        }
+      },
+      "arms": {
+        "selective": [
+          {
+            "seed": 7,
+            "checkpoint": "qwen-selective-7.safetensors",
+            "checkpoint_sha256": "988144548d595b2440a060469f1e71293f1c22ea7d492ab7e4b25063b585ac85",
+            "parameters": 7221,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 240,
+                "n": 240,
+                "both_correct": 120,
+                "pairs": 120,
+                "decisions": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 56,
+                "n": 96,
+                "both_correct": 8,
+                "pairs": 48,
+                "decisions": "000000000111110111000100000100000100000000111100111111000100000000000000110100000111000011000000"
+              },
+              "decoder": {
+                "address_correct": 762,
+                "value_correct": 419,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 124,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 56,
+                "n": 96,
+                "both_correct": 8,
+                "pairs": 48,
+                "decisions": "000000000111110111000100000100000100000000111100111111000100000000000000110100000111000011000000"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 53,
+                "n": 96,
+                "both_correct": 5,
+                "pairs": 48,
+                "decisions": "000000000111110111000000000100111111000000111100111111111100000000000000110100000111000000000000"
+              }
+            },
+            "stress": {
+              "memory": {
+                "correct": 51,
+                "n": 96,
+                "both_correct": 3,
+                "pairs": 48,
+                "decisions": "000000000000000000000100000100000000000000001100000011000000000000000000000100000000000011000000"
+              },
+              "decoder": {
+                "address_correct": 1892,
+                "value_correct": 1085,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 380,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 51,
+                "n": 96,
+                "both_correct": 3,
+                "pairs": 48,
+                "decisions": "000000000000000000000100000100000000000000001100000011000000000000000000000100000000000011000000"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100000011110011110000111100001100111100110011000000111100000011001100111111001100110011000011"
+              }
+            }
+          },
+          {
+            "seed": 17,
+            "checkpoint": "qwen-selective-17.safetensors",
+            "checkpoint_sha256": "09e365fc466a3497b8781f268eb48cf2f56c15a91177150f49ce46e0521b3487",
+            "parameters": 7221,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 240,
+                "n": 240,
+                "both_correct": 120,
+                "pairs": 120,
+                "decisions": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 65,
+                "n": 96,
+                "both_correct": 17,
+                "pairs": 48,
+                "decisions": "000001000111110111010100000100110101000001111100111111010100010000000000110101010111010011000000"
+              },
+              "decoder": {
+                "address_correct": 768,
+                "value_correct": 478,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 114,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 65,
+                "n": 96,
+                "both_correct": 17,
+                "pairs": 48,
+                "decisions": "000001000111110111010100000100110101000001111100111111010100010000000000110101010111010011000000"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 60,
+                "n": 96,
+                "both_correct": 12,
+                "pairs": 48,
+                "decisions": "000001000111110111010000000100111111000001111100111100111100010000000000110101010111010000000000"
+              }
+            },
+            "stress": {
+              "memory": {
+                "correct": 52,
+                "n": 96,
+                "both_correct": 4,
+                "pairs": 48,
+                "decisions": "000000000000000000000100110100000000110001001100000011000000000000000000000100000000000011000000"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1206,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 360,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 52,
+                "n": 96,
+                "both_correct": 4,
+                "pairs": 48,
+                "decisions": "000000000000000000000100110100000000110001001100000011000000000000000000000100000000000011000000"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100000011110011110000111100001100111100110000000000111100000011001100111111001100110011000000"
+              }
+            }
+          },
+          {
+            "seed": 37,
+            "checkpoint": "qwen-selective-37.safetensors",
+            "checkpoint_sha256": "fcc84eac3c78a905a7059ec2553b9a373b0051f9bd7ce1c99698cece66ce82c5",
+            "parameters": 7221,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 240,
+                "n": 240,
+                "both_correct": 120,
+                "pairs": 120,
+                "decisions": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 67,
+                "n": 96,
+                "both_correct": 19,
+                "pairs": 48,
+                "decisions": "000000000111110111010100000100110100010000110001111111010100010001010001110100010111010011110001"
+              },
+              "decoder": {
+                "address_correct": 744,
+                "value_correct": 509,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 108,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 67,
+                "n": 96,
+                "both_correct": 19,
+                "pairs": 48,
+                "decisions": "000000000111110111010100000100110100010000110001111111010100010001010001110100010111010011110001"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 62,
+                "n": 96,
+                "both_correct": 14,
+                "pairs": 48,
+                "decisions": "000000000111110111011100000100111111010000110001111111111100010001010001110100010111010000110000"
+              }
+            },
+            "stress": {
+              "memory": {
+                "correct": 51,
+                "n": 96,
+                "both_correct": 3,
+                "pairs": 48,
+                "decisions": "000000000000110000000000110000000000110000110001000011000000000000000001000100000000000011000000"
+              },
+              "decoder": {
+                "address_correct": 1840,
+                "value_correct": 1299,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 328,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 51,
+                "n": 96,
+                "both_correct": 3,
+                "pairs": 48,
+                "decisions": "000000000000110000000000110000000000110000110001000011000000000000000001000100000000000011000000"
+              },
+              "streaming_rows": 8,
+              "forced_write": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100000011110011111100111100001100111100111111001100111100000011001100111111001100111111000011"
+              }
+            }
+          }
+        ],
+        "always_write": [
+          {
+            "seed": 7,
+            "checkpoint": "qwen-always_write-7.safetensors",
+            "checkpoint_sha256": "f343bdd7c00bef5524966557c7e6c08aa239c5d11f8274ad00514a651a1701cd",
+            "parameters": 7221,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 219,
+                "n": 240,
+                "both_correct": 99,
+                "pairs": 120,
+                "decisions": "011101010101010101011101011101010101110101110001010001011101010111010101010101011101010101010101010101010101010001010101010100010101010101011101010101010101010101010001011100010101010101010101110101010111010101010101010001010111011101010101"
+              },
+              "decoder": {
+                "address_correct": 1702,
+                "value_correct": 1870,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 56,
+                "n": 96,
+                "both_correct": 8,
+                "pairs": 48,
+                "decisions": "000100000111110111000000000100110000000000111100111100111100000100000000110100000111000000000100"
+              },
+              "decoder": {
+                "address_correct": 756,
+                "value_correct": 451,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 124,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 56,
+                "n": 96,
+                "both_correct": 8,
+                "pairs": 48,
+                "decisions": "000100000111110111000000000100110000000000111100111100111100000100000000110100000111000000000100"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "000000000000000011110000001100001100111100000000000000111100000011001100111111001100110011000000"
+              },
+              "decoder": {
+                "address_correct": 1892,
+                "value_correct": 1155,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 380,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "000000000000000011110000001100001100111100000000000000111100000011001100111111001100110011000000"
+              },
+              "streaming_rows": 8
+            }
+          },
+          {
+            "seed": 17,
+            "checkpoint": "qwen-always_write-17.safetensors",
+            "checkpoint_sha256": "286fbc768fde8e6d617763212692ef8fdcc0a6d38a8f6ed481d12a532ae11ff3",
+            "parameters": 7221,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 206,
+                "n": 240,
+                "both_correct": 86,
+                "pairs": 120,
+                "decisions": "110101010101010101010100010101110100110100110001010101000101010111010101010101010100010101010100000101010100010100110100010111010101010101011101010101010101000101010101011111010100010100010100110101000111010100010100110101110111011101010101"
+              },
+              "decoder": {
+                "address_correct": 1766,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 62,
+                "n": 96,
+                "both_correct": 14,
+                "pairs": 48,
+                "decisions": "000001000111110111010100000100110111000001111100111111111100010000000000110101010111010000000000"
+              },
+              "decoder": {
+                "address_correct": 744,
+                "value_correct": 490,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 108,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 62,
+                "n": 96,
+                "both_correct": 14,
+                "pairs": 48,
+                "decisions": "000001000111110111010100000100110111000001111100111111111100010000000000110101010111010000000000"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "000000000011000011111100001100001100111100001111000000111100000011001100111111001100110011000011"
+              },
+              "decoder": {
+                "address_correct": 1850,
+                "value_correct": 1266,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 328,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "000000000011000011111100001100001100111100001111000000111100000011001100111111001100110011000011"
+              },
+              "streaming_rows": 8
+            }
+          },
+          {
+            "seed": 37,
+            "checkpoint": "qwen-always_write-37.safetensors",
+            "checkpoint_sha256": "eef359f55fb14488ac56be69cb185f4b1bc6100c135f875c54881c4679e909f2",
+            "parameters": 7221,
+            "persistent_state_bytes": 12,
+            "training": {
+              "memory": {
+                "correct": 204,
+                "n": 240,
+                "both_correct": 84,
+                "pairs": 120,
+                "decisions": "111101000101011101001101011101110101110101110001010001011101010111010101010101011101010101010101010101000100010101110100010111011101011101011101010101010101011101010101011111010100010101010101110101010111010100000101110001110111011101010101"
+              },
+              "decoder": {
+                "address_correct": 1780,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 51,
+                "n": 96,
+                "both_correct": 3,
+                "pairs": 48,
+                "decisions": "000000000011110011000000000000110000010000111111111111111100000011011111110000000011000011010011"
+              },
+              "decoder": {
+                "address_correct": 686,
+                "value_correct": 404,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 108,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 51,
+                "n": 96,
+                "both_correct": 3,
+                "pairs": 48,
+                "decisions": "000000000011110011000000000000110000010000111111111111111100000011011111110000000011000011010011"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "000000001100000000111100001100001100110000001111000011111100000000000011111100001100110011000000"
+              },
+              "decoder": {
+                "address_correct": 1670,
+                "value_correct": 1066,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 328,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "000000001100000000111100001100001100110000001111000011111100000000000011111100001100110011000000"
+              },
+              "streaming_rows": 8
+            }
+          }
+        ],
+        "gru": [
+          {
+            "seed": 7,
+            "checkpoint": "qwen-gru-7.safetensors",
+            "checkpoint_sha256": "862978240bc956255894aca018ac532c9c152c6bea67410d68080ddae06f4613",
+            "parameters": 7680,
+            "persistent_state_bytes": 32,
+            "training": {
+              "memory": {
+                "correct": 227,
+                "n": 240,
+                "both_correct": 107,
+                "pairs": 120,
+                "decisions": "010101010101010101010100010101010100110100010101010101011101010111010101010101010101011101010101010101010101010100010111010101010101010101010101010101010101010101010101010111010100010101010111010101010101010100010101010101010101010101010101"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1900,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 56,
+                "n": 96,
+                "both_correct": 8,
+                "pairs": 48,
+                "decisions": "000000000111110111001100000100110100000000111100111111000100000000001100110101000111000011000011"
+              },
+              "decoder": {
+                "address_correct": 768,
+                "value_correct": 477,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 124,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 56,
+                "n": 96,
+                "both_correct": 8,
+                "pairs": 48,
+                "decisions": "000000000111110111001100000100110100000000111100111111000100000000001100110101000111000011000011"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100001100000011001100111100001100111100111111001100000000000000001111001111001100111111000011"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1231,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 380,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100001100000011001100111100001100111100111111001100000000000000001111001111001100111111000011"
+              },
+              "streaming_rows": 8
+            }
+          },
+          {
+            "seed": 17,
+            "checkpoint": "qwen-gru-17.safetensors",
+            "checkpoint_sha256": "b90003b50ef77a911d11e4bc152dc1071f51eae60dc9f2040e3f0b3d16a31a5f",
+            "parameters": 7680,
+            "persistent_state_bytes": 32,
+            "training": {
+              "memory": {
+                "correct": 228,
+                "n": 240,
+                "both_correct": 108,
+                "pairs": 120,
+                "decisions": "010101010101010101010100010101010111010111010101010101010101010111010101010101010111011101010101010101010101010100010101010101010101010101010101010101010111010101010101010111010100010101010111010101010101010100010101010101010101010101010101"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 55,
+                "n": 96,
+                "both_correct": 7,
+                "pairs": 48,
+                "decisions": "000001001111111111011100001100011100010000111111111111011100001101011111111111001111000011111111"
+              },
+              "decoder": {
+                "address_correct": 768,
+                "value_correct": 506,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 124,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 55,
+                "n": 96,
+                "both_correct": 7,
+                "pairs": 48,
+                "decisions": "000001001111111111011100001100011100010000111111111111011100001101011111111111001111000011111111"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 49,
+                "n": 96,
+                "both_correct": 1,
+                "pairs": 48,
+                "decisions": "001100000011000011001100111100001100111111001111001111111100000011001111001111001111011111000011"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1272,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 380,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 49,
+                "n": 96,
+                "both_correct": 1,
+                "pairs": 48,
+                "decisions": "001100000011000011001100111100001100111111001111001111111100000011001111001111001111011111000011"
+              },
+              "streaming_rows": 8
+            }
+          },
+          {
+            "seed": 37,
+            "checkpoint": "qwen-gru-37.safetensors",
+            "checkpoint_sha256": "152d25fd439636f987ffcb993d53d87281ab47347268232947a292c30c3ecebf",
+            "parameters": 7680,
+            "persistent_state_bytes": 32,
+            "training": {
+              "memory": {
+                "correct": 237,
+                "n": 240,
+                "both_correct": 117,
+                "pairs": 120,
+                "decisions": "010001010101010101010101010101010101010101010101010101010101010101010101010101010101011101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010100010101010101010101010101010101010101010101010101010101010101"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1920,
+                "signed_accepted": 1440,
+                "signed_total": 1440,
+                "drafts_ignored": 480,
+                "draft_total": 480
+              }
+            },
+            "heldout": {
+              "memory": {
+                "correct": 62,
+                "n": 96,
+                "both_correct": 14,
+                "pairs": 48,
+                "decisions": "000001000111110111011100000100111101000001001111111111011100000011000011110101010111010011110111"
+              },
+              "decoder": {
+                "address_correct": 768,
+                "value_correct": 554,
+                "signed_accepted": 576,
+                "signed_total": 576,
+                "drafts_ignored": 108,
+                "draft_total": 192
+              },
+              "host_choice": {
+                "correct": 62,
+                "n": 96,
+                "both_correct": 14,
+                "pairs": 48,
+                "decisions": "000001000111110111011100000100111101000001001111111111011100000011000011110101010111010011110111"
+              },
+              "streaming_rows": 8
+            },
+            "stress": {
+              "memory": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100000000110011001100111100001100111100001111001100000000000000001111001100001100111111000011"
+              },
+              "decoder": {
+                "address_correct": 1920,
+                "value_correct": 1388,
+                "signed_accepted": 1344,
+                "signed_total": 1344,
+                "drafts_ignored": 328,
+                "draft_total": 576
+              },
+              "host_choice": {
+                "correct": 48,
+                "n": 96,
+                "both_correct": 0,
+                "pairs": 48,
+                "decisions": "001100000000110011001100111100001100111100001111001100000000000000001111001100001100111111000011"
+              },
+              "streaming_rows": 8
+            }
+          }
+        ]
+      },
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "requested_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "host_tensor_sha256": "916cea2ea000b2a2b701ac9cac8993229c5db09554c0e63e2bf6f3c3008f9762",
+      "host_unchanged": true
+    }
+  }
+}

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.safetensors binary
+*.png binary
+
+# Preserve the Windows receipt bytes covered by the reproducibility checksum.
+write-ignore/report.json -text
